@@ -1,3 +1,4 @@
+import { readCli, terminalAccount, terminalCommand } from './sdk/harness/agent-account.mjs'
 import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { isAbsolute, join } from 'node:path'
@@ -154,6 +155,17 @@ export function definitionFor(owner, getEngine = findEngine, manager) {
     if (!sameOwner(owner, run.identity)) throw new Error(ownerOnly)
   }
   const management = {
+    async getAccount(run) {
+      checkOwner(run)
+      const engine = await getEngine()
+      if (!engine) return terminalAccount()
+      const status = await readCli(engine.executable, ['auth', 'status', '--process-model', 'in-process'], engine.env, run.signal)
+      return terminalAccount(terminalCommand([engine.executable, 'auth', 'login']), /^Logged in(?:\s+as\b|\s*\.?\s*$)/im.test(status))
+    },
+    async getQuota(run) {
+      checkOwner(run)
+      return { windows: [], dashboardUrl: 'https://app.devin.ai/settings/usage' }
+    },
     installGuideUrl: manifest.documentation,
     settings(run) { checkOwner(run); return { viewId: 'skills' } },
   }

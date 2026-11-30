@@ -2,6 +2,8 @@
 
 在 Studio 中通过 Cognition 的原生 ACP 接口使用本地 Devin CLI。Agent ID 为 `plugin:devin/devin`。支持「全局」流式单聊、托管 CLI 安装和更新，以及原生用户 Skill、MCP 和配置导入管理。
 
+在 Agent 管理中可以打开 Devin CLI 的原生登录流程、查看登录状态，以及前往 Devin 的「Settings → Usage & limits」查看用量。
+
 ## Install
 
 1. 在 **Studio → 插件中心 → 从来源安装** 输入本插件检出的绝对路径，确认信任后启用。开发调试可用 `ekko-studio plugins link /absolute/path/to/plugin`，然后在同一 Studio 实例启用开发项目。

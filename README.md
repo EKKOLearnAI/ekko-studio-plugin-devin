@@ -2,6 +2,8 @@
 
 在 Studio 中通过 Cognition 的原生 ACP 接口使用本地 Devin CLI。Agent ID 为 `plugin:devin/devin`。支持「全局」流式单聊、托管 CLI 安装和更新，以及原生用户 Skill、MCP 和配置导入管理。
 
+在 Agent 管理中可以打开 Devin CLI 的原生登录流程、查看登录状态，以及前往 Devin 的「Settings → Usage & limits」查看用量。
+
 ## Install
 
 1. 在 **Studio → 插件中心 → 从来源安装** 输入本插件检出的绝对路径，确认信任后启用。开发调试可用 `ekko-studio plugins link /absolute/path/to/plugin`，然后在同一 Studio 实例启用开发项目。
@@ -41,9 +43,9 @@ MCP 使用当前列表的文件版本打开编辑器。原生 CLI 或另一标�
 
 ## 图标来源
 
-Agent 管理和聊天入口使用 Cognition 提交给 ACP Registry 的 Devin 图标，用于标识由适配器启动的原生 Devin 引擎。原样随包提供 `assets/devin-acp-icon.svg` 和配套的 Apache-2.0 许可证，显示图标无需访问外网。许可证第 6 节保留品牌权利。 [原始图标](https://github.com/agentclientprotocol/registry/blob/624eb7eac1501c060baee4097bc93bd5ffe48424/devin/icon.svg) · [Registry 许可证](https://github.com/agentclientprotocol/registry/blob/624eb7eac1501c060baee4097bc93bd5ffe48424/LICENSE)
+插件市场、插件中心、Agent 管理和聊天入口共用插件清单指定的 Devin 图标。清单中的 PNG 从 Cognition 提交给 ACP Registry 的 SVG 导出，使用白色底衬，使黑色图形在深色界面也清晰可见。包内保留原始 SVG 和配套的 Apache-2.0 许可证。 [原始图标](https://github.com/agentclientprotocol/registry/blob/624eb7eac1501c060baee4097bc93bd5ffe48424/devin/icon.svg) · [Registry 许可证](https://github.com/agentclientprotocol/registry/blob/624eb7eac1501c060baee4097bc93bd5ffe48424/LICENSE)
 
-插件中心使用适配器的字母 D 图标 `assets/icon.png`。Cognition 官网品牌素材的商业使用须遵照其网站条款。 [Devin 品牌页](https://devin.ai/brand) · [Cognition 网站条款 §3.1](https://cognition.com/legal/website-terms-of-use)
+许可证第 6 节保留品牌权利。Cognition 官网品牌素材的商业使用须遵照其网站条款。 [Devin 品牌页](https://devin.ai/brand) · [Cognition 网站条款 §3.1](https://cognition.com/legal/website-terms-of-use)
 
 ## 开发与复验
 

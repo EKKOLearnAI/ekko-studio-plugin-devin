@@ -58,9 +58,10 @@ test('registers the stable ID, upstream icon, and declared features with the Stu
   assert.equal(registration.id, manifest.id)
   assert.equal(manifest.license, 'MIT')
   assert.equal(registration.agentApiVersion, 1)
-  const svg = await readFile(new URL('../assets/devin-acp-icon.svg', import.meta.url))
-  assert.equal(registration.icon, 'data:image/svg+xml;base64,' + svg.toString('base64'))
-  assert.equal(manifest.icon, 'assets/icon.png')
+  assert.equal(registration.icon, undefined)
+  assert.equal(manifest.icon, 'assets/devin-acp-icon.png')
+  const icon = await readFile(new URL('../' + manifest.icon, import.meta.url))
+  assert.deepEqual([...icon.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10])
   assert.deepEqual(registration.features, { surfaces: ['chat'], streaming: true, resume: false })
   assert.deepEqual(Object.keys(registration.modes), ['global'])
   assert.throws(() => registration.runtime.createSession({ identity, mode: 'scoped' }), /native Global mode/)
@@ -267,4 +268,21 @@ test('official Devin binary negotiates ACP and reports login required from a dis
   assert.deepEqual(await definition.getStatus(base), { installed: true, version: '3000.14.30821', source: 'external' })
   assert.equal((await definition.modes.global.listModels(base)).status, 'auth_required')
   await assert.rejects(session.run(makeInput('Reply briefly.'), run), /devin auth login/)
+})
+
+test('checks the provider login and opens the selected engine', { skip: process.platform === 'win32' }, async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'studio-native-login-'))
+  t.after(() => rm(directory, { recursive: true, force: true }))
+  const executable = join(directory, 'CLI with spaces')
+  const { writeFile } = await import('node:fs/promises')
+  await writeFile(executable, "#!/usr/bin/env node\n" + "if (JSON.stringify(process.argv.slice(2,4)) !== JSON.stringify(['auth', 'status'])) process.exit(2); console.log(process.env.LANG === 'fixture-unauthenticated' ? 'Not logged in.' : 'Logged in as Test User.')", { mode: 0o755 })
+  for (const [lang, expected] of [['fixture-normal', true], ['fixture-unauthenticated', false]]) {
+    const engine = { executable, args: [], env: childEnv({ ...process.env, HOME: directory, LANG: lang }) }
+    const { definition, base } = await setup(t, { getEngine: async () => engine })
+    const account = await definition.management.getAccount(base)
+    assert.equal(account.signedIn, expected)
+    assert.ok(account.terminalCommand.includes(executable))
+    assert.match((await definition.management.getQuota(base)).dashboardUrl, /^https:/)
+    await assert.rejects(definition.management.getQuota({ ...base, identity: { ...base.identity, profile: 'other' } }))
+  }
 })

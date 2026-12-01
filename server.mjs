@@ -182,7 +182,7 @@ export function definitionFor(owner, getEngine = findEngine, manager) {
     modes: {
       global: { listModels: run => sameOwner(owner, run.identity) ? listModels(run, getEngine) : catalog('auth_required', [], ownerOnly) },
     },
-    features: { surfaces: ['chat'], streaming: true, resume: false },
+    features: { surfaces: ['chat'], streaming: true, resume: false, permissionModes: ['full_access', 'ask'] },
     runtime: { createSession: session => createSession(owner, session, getEngine) },
   }
 }

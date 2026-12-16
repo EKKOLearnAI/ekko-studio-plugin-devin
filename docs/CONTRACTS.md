@@ -40,3 +40,7 @@ Skill 文件头使用 Cline 插件随附的 yaml 构件。随包保留其 ISC �
 ## Agent management account and usage
 
 Devin auth status and auth login. Usage opens the Devin dashboard (Settings → Usage & limits). Management checks the activating Studio account and Profile before probing the native engine. The SDK validates the account and quota projections. Credentials and raw CLI diagnostics stay outside the response.
+
+## 单聊安全插入
+
+当前 ACP 连接在初始化时明确返回 `_meta.steering.supported: true` 才向宿主注册原生追加。注册随用户提示结束而释放。未声明时保留中断插入。仅使用当前请求的会话与取消信号，不改变审批和恢复规则。

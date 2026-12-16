@@ -114,7 +114,7 @@ export function openAcp(engine, cwd, run, signal) {
     acp,
     async prompt(sessionId, prompt) {
       currentSession = sessionId
-      const result = await acp.request('session/prompt', { sessionId, prompt }, signal)
+      const result = await acp.request('session/prompt', { sessionId, prompt }, signal, run.queueInsertion)
       currentSession = undefined
       clearPermissions()
       await Promise.race([updates, interrupted.promise])
